@@ -122,3 +122,5 @@ app.delete('/api/articles/:id', protect, (req, res) => {
 app.listen(PORT, () => {
   console.log(`[API Express + JWT + IA] Serveur actif sur http://localhost:${PORT}/api/articles`);
 });
+
+// Rappel : toujours vérifier que ".env" et "node_modules/" figurent dans .gitignore !
