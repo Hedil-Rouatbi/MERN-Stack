@@ -7,6 +7,7 @@ import aiRoutes from './routes/aiRoutes.js';                     // ★ SEANCE 9
 import { protect } from './middleware/authMiddleware.js';        // ★ SEANCE 8
 
 const app = express();
+app.set('trust proxy', 1);                                       // DEFI 2 : vraie IP des visiteurs derriere le proxy Render
 const PORT = process.env.PORT || 5000;                           // ★ SEANCE 9 : port donne par Render
 
 // ★ SEANCE 9 : connexion MongoDB Atlas seulement si MONGO_URI existe (sinon : mode memoire)

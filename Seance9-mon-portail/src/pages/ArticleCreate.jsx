@@ -9,6 +9,7 @@ export default function ArticleCreate() {
   const [erreur, setErreur] = useState('');
   const [envoi, setEnvoi] = useState(false);
   const [loadingAI, setLoadingAI] = useState(false); // SEANCE 9 : generation Gemini en cours
+  const [ton, setTon] = useState('academique');      // DEFI 1 : ton du brouillon
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -31,14 +32,14 @@ export default function ArticleCreate() {
     }
   };
 
-  // SEANCE 9 : demander a Gemini un brouillon a partir du titre
+  // SEANCE 9 : demander a Gemini un brouillon a partir du titre (+ DEFI 1 : le ton)
   const handleGenererIA = async () => {
     if (!titre.trim()) return setErreur('Saisissez d abord un titre.');
     try {
       setErreur('');
       setLoadingAI(true);
       // L'intercepteur Axios (Seance 8) lit store.getState().auth.token automatiquement !
-      const res = await api.post('/ai/draft', { titre });
+      const res = await api.post('/ai/draft', { titre, ton });
       setContenu(res.data.brouillon);
     } catch (err) {
       setErreur(err.response?.data?.message || 'Erreur assistant Gemini.');
@@ -64,6 +65,16 @@ export default function ArticleCreate() {
             <option value="Front-End">Front-End</option>
             <option value="Back-End">Back-End</option>
             <option value="Cybersecurite">Cybersecurite</option>
+          </select>
+        </div>
+
+        {/* DEFI 1 : choix du ton du brouillon */}
+        <div>
+          <label style={{ display: 'block', fontWeight: 'bold', fontSize: '0.85rem', marginBottom: '4px' }}>Ton du brouillon</label>
+          <select value={ton} onChange={(e) => setTon(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}>
+            <option value="academique">Académique</option>
+            <option value="vulgarisation">Vulgarisation</option>
+            <option value="synthetique">Synthétique</option>
           </select>
         </div>
 
