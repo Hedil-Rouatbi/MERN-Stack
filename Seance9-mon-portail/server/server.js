@@ -96,7 +96,7 @@ app.get('/api/articles/:id', (req, res) => {
   res.status(200).json(article);
 });
 
-// POST /api/articles : PRIVE, il faut un jeton                // ★ SEANCE 8 : protect
+// POST /api/articles : PRIVE, il faut un jeton                
 app.post('/api/articles', protect, (req, res) => {
   const { titre, categorie, contenu } = req.body;
   if (!titre || !contenu) {
@@ -106,7 +106,7 @@ app.post('/api/articles', protect, (req, res) => {
     id: Date.now(),
     titre,
     categorie: categorie || 'Architecture',
-    auteur: req.user.name,                                     // ★ SEANCE 8 : nom lu dans le jeton
+    auteur: req.user.name,                                     
     contenu
   };
   articles = [nouvelArticle, ...articles];

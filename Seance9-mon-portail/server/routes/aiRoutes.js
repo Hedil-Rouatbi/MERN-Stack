@@ -5,7 +5,7 @@ import { genererBrouillon, resumerArticle } from '../services/geminiService.js';
 
 const router = express.Router();
 
-// DEFI 2 : 10 requetes par minute et par adresse IP pour proteger le quota Gemini
+// DEFI 2 :: 10 requetes par minute et par adresse IP pour proteger le quota Gemini
 const limiteurIA = rateLimit({
   windowMs: 60 * 1000,      // fenetre de 1 minute
   limit: 10,                // 10 requetes maximum

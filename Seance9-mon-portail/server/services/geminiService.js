@@ -25,7 +25,6 @@ function construireInstructions(ton) {
 }
 
 export async function genererBrouillon(titre, ton = 'academique') {
-  // DEFI 1 : si le ton recu n'est pas dans la liste, on prend "academique"
   const tonValide = TONS[ton] ? ton : 'academique';
   const apiKey = process.env.GEMINI_API_KEY;
 
